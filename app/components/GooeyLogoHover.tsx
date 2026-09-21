@@ -89,8 +89,8 @@ export default function AttentatGooLogo({
 }: AttentatGooLogoProps) {
   const paddedW = VIEWBOX_W + padding * 2;
   const paddedH = VIEWBOX_H + padding * 2;
-  const resolvedHeight = height ?? width * (paddedH / paddedW);
-
+  if (width != undefined) {const resolvedHeight = height ?? width * (paddedH / paddedW);
+}
   const svgRef = useRef<SVGSVGElement>(null);
   const rafId = useRef<number | null>(null);
   const lastTime = useRef<number | null>(null);
