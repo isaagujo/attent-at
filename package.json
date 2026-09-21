@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "ci": "next build"
+    "lint": "eslint"
   },
   "dependencies": {
     "framer-motion": "^13.2.0",
