@@ -1,69 +1,144 @@
+"use client";
+
 import Image from "next/image";
+import Navbar from "./components/Navbar";
+import Content from "./components/Content";
+import { useState } from "react";
+import { useSwipeable } from 'react-swipeable';
+import { AnimatePresence, motion } from "framer-motion";
+import DriftText from "./components/drift-text";
+import GooeyLogoHover from "./components/GooeyLogoHover";
 
 export default function Home() {
+  const NUMBER_OF_ESSAYS = 4
+  const [essayKey, setEssayKey] = useState<number>(0);
+  const handlers = useSwipeable({
+    onSwipedLeft: () => {
+      if (essayKey == null || essayKey < NUMBER_OF_ESSAYS) {
+        setEssayKey((currentEssayKey) =>
+          currentEssayKey === null ? 0 : currentEssayKey + 1
+        )
+      }
+    },
+    onSwipedRight: () => {
+      setEssayKey((currentEssayKey) =>
+        currentEssayKey === 0 || currentEssayKey === 0
+          ? 0
+          : currentEssayKey - 1
+      )
+    },
+    preventScrollOnSwipe: true,
+  });
+
+  const applyFilter = () => {
+
+  }
+
+  const goTofirstPage = () => setEssayKey(0)
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div {...handlers} className="flex flex-col w-full h-screen justify-evenly">
+      <div className="text-center h-[15vh] content-center text-neutral-950 font-sourceSerif items-center justify-content-center">
+        <div onClick={goTofirstPage} className="cursor-pointer">
+          <p 
+            className="text-xs font-bold">
+              {essayKey === 0 ? "1-4" : "0" + essayKey as string}
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+        <a
+          onClick={goTofirstPage} 
+        >
+          <DriftText 
+            className="font-bold text-base sm:text-xl cursor-pointer" 
+            text={"still not loving the police"}
+            restIntensity={1} 
+            hoverIntensity={0} 
+            speed={1}
+          />
+        </a>
+      </div>
+
+      {/* MOBILE */}
+      <main className="flex flex-col h-[70vh] items-center justify-evenly sm:hidden">
+        <AnimatePresence>
+            <motion.div
+              key="mobile-cover"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0}}
+              transition={{ duration: 0.6, ease: [0.65, 0, 0.35, 1] }}
+              className="flex flex-col items-center gap-8 h-full"
+            >
+          {essayKey === 0 && 
+            // This motion.div (with its key) is what AnimatePresence
+            // actually tracks — it's the thing it knows to keep mounted
+            // until its exit animation finishes. A plain <div> here
+            // (or one missing `key`) isn't tracked, so it used to vanish
+            // instantly instead of waiting for the fade/scale.
+            <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                exit={{ scale: 0.55, opacity: 0}}
+                animate={{ opacity: 1, scale: 1}}
+                transition={{ duration: 0.5, ease: [0.65, 0, 0.35, 1] }}
+                className="justify-center h-full flex flex-col"
+            >
+
+                <GooeyLogoHover className="h-[30vh]"/>
+                <Navbar setEssayKey={setEssayKey} enableMorph />
+            </motion.div>
+          }
+
+            {essayKey !== 0 && (
+                <Content essayKey={essayKey} enableMorph />
+                
+            )}
+          </motion.div>
+        </AnimatePresence>
       </main>
+
+      {/* DESKTOP — no morph, navbar stays put; logo/content just crossfade. */}
+      <main className="sm:flex w-full flex-col h-[70vh] items-center justify-evenly hidden">
+        <AnimatePresence mode="wait">
+          {essayKey !== 0 ? (
+            <motion.div
+              key="desktop-content"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4 }}
+              className="w-full h-full"
+            >
+              <Content essayKey={essayKey}/>
+            </motion.div>
+          ) : (
+            <motion.div
+              key="desktop-logo"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4 }}
+              className="w-full h-full flex flex-col items-center"
+            >
+              <GooeyLogoHover className="self-center flex-1" height={460} width={460}/>
+              <Navbar setEssayKey={setEssayKey} />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </main>
+      <div className="h-[15vh] w-full content-center lg:font-regular justify-items-center font-sourceSerif text-center text-black dark:text-text-black">
+        <Image
+          className="pb-2 sm:w-[24px] cursor-pointer"
+          src="/amaltheaförlag.svg"
+          alt="Logo"
+          width={32}
+          height={32}
+          onClick={goTofirstPage}
+        />
+        <p className="text-sm font-bold m-[-4] text-neutral-950">amalthea förlag</p>
+        <a href="/attentat1.pdf" download className="font-sourceSerif text-xs text-neutral-950 underline underline-offset-4">
+          ladda ner tryckfil
+        </a>
+      </div>
     </div>
   );
 }
