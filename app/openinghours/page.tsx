@@ -54,7 +54,7 @@ export default async function OpeningHoursPage() {
             key={day.date.toISOString()}
             className={`flex justify-between items-start gap-6 p-3 ${
               day.date.toDateString() === today
-                ? "bg-foreground text-background rounded-lg font-medium"
+                ? "bg-highlight text-foreground rounded-lg font-medium"
                 : ""
             }`}
           >
