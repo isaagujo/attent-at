@@ -29,7 +29,7 @@ export default function Navbar({ setEssayKey, enableMorph }: NavbarProps) {
         <a
           key={item.number}
           onClick={() => setEssayKey(item.essayKey)}
-          className="text-base sm:text-xl flex flex-col font-bold items-center justify-center text-foreground sm:text-foreground sm:flex-1 text-center group py-1 sm:py-0 cursor-pointer hover:text-neutral-600 transition-colors duration-800"
+          className="text-base sm:text-xl flex flex-col font-bold items-center justify-center text-foreground sm:text-foreground sm:flex-1 text-center group py-1 sm:py-0 cursor-pointer hover:text-highlight transition-colors duration-800"
         >
           <span className="text-xs">{item.number}</span>
             {enableMorph ? (
