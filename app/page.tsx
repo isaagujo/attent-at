@@ -38,7 +38,7 @@ export default function Home() {
 
   return (
     <div {...handlers} className="flex flex-col w-full h-screen justify-evenly">
-      <div className="text-center h-[15vh] content-center text-neutral-950 font-sourceSerif items-center justify-content-center">
+      <div className="text-center h-[15vh] content-center text-foreground font-sourceSerif items-center justify-content-center">
         <div onClick={goTofirstPage} className="cursor-pointer">
           <p 
             className="text-xs font-bold">
@@ -125,17 +125,17 @@ export default function Home() {
           )}
         </AnimatePresence>
       </main>
-      <div className="h-[15vh] w-full content-center lg:font-regular justify-items-center font-sourceSerif text-center text-black dark:text-text-black">
+      <div className="h-[15vh] w-full content-center lg:font-regular justify-items-center font-sourceSerif text-center text-foreground dark:text-text-foreground">
         <Image
-          className="pb-2 sm:w-[24px] cursor-pointer"
+          className="pb-2 sm:w-[24px] cursor-pointer m-auto"
           src="/amaltheaförlag.svg"
           alt="Logo"
           width={32}
           height={32}
           onClick={goTofirstPage}
         />
-        <p className="text-sm font-bold m-[-4] text-neutral-950">amalthea förlag</p>
-        <a href="/attentat1.pdf" download className="font-sourceSerif text-xs text-neutral-950 underline underline-offset-4">
+        <p className="text-sm font-bold m-[-4] text-foreground">amalthea förlag</p>
+        <a href="/attentat1.pdf" download className="font-sourceSerif text-xs text-foreground underline underline-offset-4">
           ladda ner tryckfil
         </a>
       </div>

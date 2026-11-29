@@ -440,7 +440,7 @@ export default function Content({
         initial="hidden"
         animate="visible"
         variants={linesContainerVariants}
-        className="flex no-scrollbar flex-col justify-self-center px-6 py-2 sm:mb-4 sm:pb-12 font-sourceSerif text-neutral-950 overflow-scroll"
+        className="flex no-scrollbar flex-col justify-self-center px-6 py-2 sm:mb-4 sm:pb-12 font-sourceSerif text-foreground overflow-scroll"
         style={{
           maskImage:
             "linear-gradient(to bottom, transparent 0%, black 4%, black 83%, transparent 100%)",
@@ -470,18 +470,18 @@ export default function Content({
       <div className="flex flex-col pt-8">
         {enableMorph ? (
           <motion.h6
-            className="text-base font-bold tracking-wide lg:text-1xl text-center font-sourceSerif text-black dark:text-text-black"
+            className="text-base font-bold tracking-wide lg:text-1xl text-center font-sourceSerif text-foreground dark:text-text-foreground"
             layoutId={`name-${essayKey}`}
           >
             {essay.author || null}
           </motion.h6>
         ) : (
-          <h6 className="text-xl tracking-wide font-bold md:text1xl lg:text-1xl text-center font-sourceSerif text-black dark:text-text-black">
+          <h6 className="text-xl tracking-wide font-bold md:text1xl lg:text-1xl text-center font-sourceSerif text-foreground dark:text-text-foreground">
             {essay.author || null}
           </h6>
         )}
 
-        <p className="font-sourceSerif text-center text-xs font-light text-black dark:text-text-black">
+        <p className="font-sourceSerif text-center text-xs font-light text-foreground dark:text-text-foreground">
           {essay.date || null}
         </p>
       </div>
