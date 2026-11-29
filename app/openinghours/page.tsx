@@ -16,6 +16,27 @@ const fmtTime = new Intl.DateTimeFormat("sv-SE", {
   timeZone: "Europe/Stockholm",
 });
 
+type Slot = { start: Date; end: Date };
+
+// Slår ihop tider som ligger direkt efter varandra (eller överlappar)
+function mergeSlots(slots: Slot[]): Slot[] {
+  const sorted = [...slots].sort((a, b) => a.start.getTime() - b.start.getTime());
+  const merged: Slot[] = [];
+
+  for (const slot of sorted) {
+    const prev = merged[merged.length - 1];
+    if (prev && slot.start.getTime() <= prev.end.getTime()) {
+      if (slot.end.getTime() > prev.end.getTime()) {
+        prev.end = slot.end;
+      }
+    } else {
+      merged.push({ start: slot.start, end: slot.end });
+    }
+  }
+
+  return merged;
+}
+
 // ISO-veckonummer (v48 osv.)
 function getISOWeek(date: Date) {
   const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
@@ -49,30 +70,34 @@ export default async function OpeningHoursPage() {
       </p>
 
       <ul>
-        {week.map((day) => (
-          <li
-            key={day.date.toISOString()}
-            className={`flex justify-between items-start gap-6 p-3 ${
-              day.date.toDateString() === today
-                ? "bg-highlight text-foreground rounded-lg font-medium"
-                : ""
-            }`}
-          >
-            <span className="capitalize">{fmtWeekday.format(day.date)}</span>
+        {week.map((day) => {
+          const slots = mergeSlots(day.slots);
 
-            <div className="flex flex-col items-end">
-              {day.slots.length === 0 ? (
-                <span>Closed</span>
-              ) : (
-                day.slots.map((s) => (
-                  <span key={s.start.toISOString()}>
-                    {fmtTime.format(s.start)}–{fmtTime.format(s.end)}
-                  </span>
-                ))
-              )}
-            </div>
-          </li>
-        ))}
+          return (
+            <li
+              key={day.date.toISOString()}
+              className={`flex justify-between items-start gap-6 p-3 ${
+                day.date.toDateString() === today
+                  ? "bg-foreground text-background rounded-lg font-medium"
+                  : ""
+              }`}
+            >
+              <span className="capitalize">{fmtWeekday.format(day.date)}</span>
+
+              <div className="flex flex-col items-end">
+                {slots.length === 0 ? (
+                  <span>Closed</span>
+                ) : (
+                  slots.map((s) => (
+                    <span key={s.start.toISOString()}>
+                      {fmtTime.format(s.start)}–{fmtTime.format(s.end)}
+                    </span>
+                  ))
+                )}
+              </div>
+            </li>
+          );
+        })}
       </ul>
     </main>
   );
