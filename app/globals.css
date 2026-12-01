@@ -9,7 +9,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #d4d4d4;
-    --foreground: #010101;
+    --foreground: #292929;
     --highlight: #cbfe02;
   }
 }
@@ -20,7 +20,6 @@
   --font-sourceSerif: var(--font-source-serif), serif;
   --font-georgia: Georgia, serif;
   --color-highlight: var(--highlight);
-  --color-highlight-text: var(--highlight-text);
 }
 
 
@@ -37,4 +36,36 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;  /* IE och Edge */
   scrollbar-width: none;     /* Firefox */
+}
+
+.grain {
+  position: fixed;
+  inset: -10%;            /* lite större än skärmen så kanterna aldrig syns */
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.08;          /* styrka på kornen */
+  will-change: transform;
+  animation: grain-shift 0.9s steps(1) infinite;
+}
+
+@keyframes grain-shift {
+  0%   { transform: translate(0, 0); }
+  12%  { transform: translate(-4%, -6%); }
+  25%  { transform: translate(5%, 3%); }
+  37%  { transform: translate(-3%, 5%); }
+  50%  { transform: translate(4%, -4%); }
+  62%  { transform: translate(-5%, 2%); }
+  75%  { transform: translate(3%, 5%); }
+  87%  { transform: translate(-2%, -5%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain {
+    animation: none;
+  }
+}
+
+.no-grain {
+  position: relative;
+  z-index: 60; /* högre än .grain (50) */
 }

@@ -64,8 +64,8 @@ export default async function OpeningHoursPage() {
 
   return (
     <main className="mx-auto max-w-2xl p-6 font-sourceSerif flex flex-col w-full h-screen justify-center">
-      <h1 className="text-5xl font-semibold">Opening Hours</h1>
-      <p className="mb-4 p-3 border-b-2">
+      <h1 className="text-5xl font-semibold text-foreground">Opening Hours</h1>
+      <p className="mb-4 p-3 border-b-2 text-foreground font-semibold">
         v{getISOWeek(first)}, {formatRange(first, last)}
       </p>
 
@@ -76,9 +76,9 @@ export default async function OpeningHoursPage() {
           return (
             <li
               key={day.date.toISOString()}
-              className={`flex justify-between items-start gap-6 p-3 ${
+              className={`flex justify-between items-start text-foreground gap-6 p-3 ${
                 day.date.toDateString() === today
-                  ? "bg-highlight text-foreground rounded-lg font-semibold"
+                  ? "bg-highlight text-foreground rounded-lg font-semibold no-grain"
                   : ""
               }`}
             >
